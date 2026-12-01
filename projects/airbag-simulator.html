@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automotive Airbag Simulator — Giannis Georgiou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="logo">Giannis Georgiou</a>
+    <div class="nav-links">
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a href="../resume.pdf" class="btn btn--small">Résumé</a>
+  </nav>
+  <main class="page">
+    <a href="../index.html#work" class="back">← All projects</a>
+    <div><span class="status status--done">Completed</span></div>
+    <h1>Automotive Airbag Simulator</h1>
+    <p class="summary">A real-time simulation of an automotive airbag deployment system built in C on an STM32F407,
+      using FreeRTOS for preemptive task scheduling.</p>
+    <div class="tags"><span>STM32</span><span>FreeRTOS</span><span>C</span><span>Interrupts</span></div>
+
+
+    <h2>Overview</h2>
+    <p>This was an individual course project for ECE 3630 (Real-time Embedded Systems). An airbag has only milliseconds
+      to inflate before the driver
+      reaches the steering wheel, so the system has to calculate exact deployment timings from the crash speed and the
+      occupant's distance from the wheel. The goal was to simulate a system that does this in real time.</p>
+    <p>To do this, I built the simulator on an STM32F407 running FreeRTOS. Each run randomly picks a vehicle speed (50,
+      70, or 100 km/h) and an occupant distance (12, 34, or 56 cm), then calculates when inflation must start and drives
+      a GPIO pin to represent inflation and deflation. I logged each run over UART and checked the timing on an
+      oscilloscope.</p>
+    <h2>System architecture</h2>
+    <p>A high-level view of how a crash event becomes a deployment signal.</p>
+    <div class="arch" role="img"
+      aria-label="Block diagram: a crash interrupt gives a binary semaphore, which wakes the airbag task, which drives the GPIO pin PD13, all on an STM32F407 running FreeRTOS">
+      <div class="group">
+        <p class="group-title">STM32F407</p>
+        <p class="group-sub">Real-time tasks scheduled by FreeRTOS</p>
+        <div class="flow">
+          <div class="node"><strong>Crash ISR</strong><small>Button on PA0 simulates the accelerometer</small></div>
+          <span class="arr"></span>
+          <div class="node"><strong>Binary semaphore</strong><small>Unblocks the airbag task</small></div><span
+            class="arr"></span>
+          <div class="node node--main"><strong>Airbag task</strong><small>Highest priority, calculates the
+              delays</small></div><span class="arr"></span>
+          <div class="node"><strong>GPIO PD13</strong><small>Inflation and deflation pulses</small></div>
+        </div>
+        <p class="group-foot">The simulation task writes random speed and distance every 5 seconds</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Tasks</h3>
+    <div class="table-wrap">
+      <table class="cmd-table">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Job</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Airbag Deployment</strong></td>
+            <td>3</td>
+            <td>Wakes on the semaphore and fires the GPIO pulses</td>
+          </tr>
+          <tr>
+            <td><strong>Simulation</strong></td>
+            <td>2</td>
+            <td>Every 5 s, picks speed and distance and calculates the timing</td>
+          </tr>
+          <tr>
+            <td><strong>Cruise Control</strong></td>
+            <td>1</td>
+            <td>Background loop that uses idle CPU time</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Results</h2>
+    <p>Example run at 100 km/h and 34 cm: the GPIO is HIGH for 10 ms (inflation), followed by five 2 ms pulses
+      (deflation), matching the calculations.</p>
+    <div class="media" style="flex-direction:column">
+      <figure style="flex:none;width:100%;max-width:560px">
+        <img src="../images/airbag_osciloscope.jpg" alt="Deployment signal on the oscilloscope">
+        <figcaption>Deployment signal on the oscilloscope</figcaption>
+      </figure>
+      <figure style="flex:none;width:100%;max-width:560px">
+        <img src="../images/airback_terminal_out.jpg" alt="UART log output">
+        <figcaption>UART log output</figcaption>
+      </figure>
+    </div>
+
+    <h2>Things I learned</h2>
+    <ul>
+      <li>How a real-time operating system schedules tasks by priority and responds to interrupts.</li>
+      <li>How to coordinate tasks safely using semaphores and shared data.</li>
+      <li>How to debug embedded systems, using UART logs and an oscilloscope to check timing.</li>
+    </ul>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Giannis Georgiou</p>
+  </footer>
+</body>
+
+</html>

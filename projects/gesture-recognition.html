@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Gesture Recognition System — Giannis Georgiou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="logo">Giannis Georgiou</a>
+    <div class="nav-links">
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a href="../resume.pdf" class="btn btn--small">Résumé</a>
+  </nav>
+  <main class="page">
+    <a href="../index.html#work" class="back">← All projects</a>
+    <div><span class="status status--done">Completed</span></div>
+    <h1>Real-Time Gesture Recognition System</h1>
+    <p class="summary">A TinyML pipeline that recognizes three gestures from an MPU6050 motion sensor, running an
+      int8-quantized neural network entirely on a Raspberry Pi Pico.</p>
+    <div class="tags"><span>TensorFlow Lite
+        Micro</span><span>Python</span><span>C++</span><span>TinyML</span><span>I2C</span></div>
+
+    <h2>Overview</h2>
+    <p>This project is a complete TinyML pipeline. An MPU6050 sensor feeds a small neural network that classifies three
+      gestures (still, tilt left, and tilt right) on a Raspberry Pi Pico, with no computer needed at inference time.</p>
+    <p>I trained the network in Python, quantized it to int8, and ran it on the device with TensorFlow Lite Micro. The
+      firmware includes a custom I2C sensor driver, a windowing buffer, feature extraction, and the inference loop, all
+      in C++.</p>
+
+    <h2>System architecture</h2>
+    <p>A high-level view of the pipeline, from training on a computer to inference on the device.</p>
+    <div class="arch arch--stack" role="img"
+      aria-label="Block diagram: data is collected, used to train a model, and quantized to int8 in Python, exported as a C array, then the Raspberry Pi Pico reads the sensor, extracts features, and runs inference">
+      <div class="group">
+        <p class="group-title">Python <span class="muted-tag">offline</span></p>
+        <p class="group-sub">Done once on a computer</p>
+        <div class="flow">
+          <div class="node"><strong>Collect</strong><small>Labeled captures over USB serial</small></div><span
+            class="arr"></span>
+          <div class="node node--main"><strong>Train</strong><small>Small Keras network</small></div><span
+            class="arr"></span>
+          <div class="node"><strong>Quantize</strong><small>Converted to int8</small></div>
+        </div>
+      </div>
+      <div class="link">
+        <span class="link-label"><strong>Exported as a C array</strong><small>4,928-byte model header</small></span>
+        <span class="arr"></span>
+      </div>
+      <div class="group">
+        <p class="group-title">Raspberry Pi Pico</p>
+        <p class="group-sub">Runs standalone, no host computer</p>
+        <div class="flow">
+          <div class="node"><strong>Sensor</strong><small>MPU6050 over I2C</small></div><span class="arr"></span>
+          <div class="node"><strong>Features</strong><small>24 per 110-sample window</small></div><span
+            class="arr"></span>
+          <div class="node node--main"><strong>Inference</strong><small>int8 network on TFLM</small></div><span
+            class="arr"></span>
+          <div class="node"><strong>Gesture</strong><small>Still, tilt left, or tilt right</small></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Results</h2>
+    <p>The quantized model matched the full-precision model's perfect score on a 9-window test set, and a test vector
+      run on the Pico gave the same output as in Python. With a test set that small, this shows the pipeline works
+      rather than giving a final accuracy figure.</p>
+    <p>The model recognizes a deliberate tilt-and-return over a window of about 1.65 s. A held static tilt reads as
+      still, because the training data had no static poses.</p>
+    <div class="media media--small">
+      <figure style="max-width:none;flex:1 1 300px"><img src="../images/gesture_bread.jpg" alt="Hardware setup">
+        <figcaption>Hardware setup</figcaption>
+      </figure>
+      <figure style="max-width:none;flex:1 1 300px"><img src="../images/gesture_output.jpg" alt="Inference output">
+        <figcaption>Inference output</figcaption>
+      </figure>
+    </div>
+
+    <h2>Resources used</h2>
+    <ul>
+      <li><em>TinyML</em> by Pete Warden and Daniel Situnayake, especially the magic wand chapters.</li>
+      <li>The hello_world example in the pico-tflmicro repository, which I used as a reference for setting up the
+        interpreter.</li>
+    </ul>
+
+    <h2>Things I learned</h2>
+    <ul>
+      <li>How a TinyML pipeline fits together, from collecting data and training to int8 quantization and running on a
+        microcontroller.</li>
+      <li>How to confirm that an on-device model matches its Python version by running the same test vector on both.
+      </li>
+      <li>Why a small test set limits how much a perfect accuracy score means.</li>
+    </ul>
+
+    <h2>Demo</h2>
+    <div class="media">
+      <figure style="max-width:340px"><video controls preload="metadata" playsinline
+          src="../images/demo_gesture.mp4"></video>
+        <figcaption>Live gesture inference on the Pico</figcaption>
+      </figure>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Giannis Georgiou</p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireless Visual Command System for Deaf Curlers — Giannis Georgiou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <nav class="nav">
+    <a href="../index.html" class="logo">Giannis Georgiou</a>
+    <div class="nav-links">
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a href="../resume.pdf" class="btn btn--small">Résumé</a>
+  </nav>
+  <main class="page">
+    <a href="../index.html#work" class="back">← All projects</a>
+    <div><span class="status status--done">Completed</span></div>
+    <h1>Wireless Visual Command System for Deaf Curlers</h1>
+    <p class="summary">A wireless system built on ESP32 and ESP-NOW that gives deaf curling athletes real-time visual
+      game commands through a handheld transmitter and a wearable receiver.</p>
+    <div class="tags"><span>ESP32</span></span><span>C</span>
+      </span><span>Embedded Systems</span></div>
+
+    <h2>Problem</h2>
+    <p>Curling relies on verbal communication between the skip and the sweepers. Deaf athletes cannot receive spoken
+      commands, which creates a significant barrier to playing the sport. Our solution aims to bridge that barrier by
+      replacing spoken commands with clear, real-time visual commands, so deaf athletes can take part in the game on
+      equal terms with their teammates. </p>
+
+    <h2>Overview</h2>
+    <p>This project was built for a Digital Systems Design course by a team of four students. The wireless visual
+      command system consists of two parts: a handheld transmitter for the skip, and a hat-mounted receiver display for
+      the sweepers. The skip presses a button, and the sweepers see the matching instruction on the receiver.</p>
+
+    <h2>System architecture</h2>
+    <p>A high-level view of how a button press becomes a visual command.</p>
+    <div class="arch" role="img"
+      aria-label="Block diagram: five push buttons feed the transmitter ESP32, which sends the command over ESP-NOW to the receiver ESP32, which drives the LED display">
+      <div class="group">
+        <p class="group-title">Transmitter</p>
+        <p class="group-sub">Handheld, used by the skip</p>
+        <div class="flow">
+          <div class="node"><strong>5 push buttons</strong><small>One per command</small></div>
+          <span class="arr"></span>
+          <div class="node node--main"><strong>ESP32</strong><small>Reads buttons, packages the command</small></div>
+        </div>
+        <p class="group-foot">Battery powered</p>
+      </div>
+      <div class="link">
+        <span class="link-label"><strong>ESP-NOW</strong><small>Direct wireless, no router</small></span>
+        <span class="arr"></span>
+      </div>
+      <div class="group">
+        <p class="group-title">Receiver</p>
+        <p class="group-sub">Hat-mounted, worn by the sweepers</p>
+        <div class="flow">
+          <div class="node node--main"><strong>ESP32</strong><small>Receives and stores the command</small></div>
+          <span class="arr"></span>
+          <div class="node"><strong>LED display</strong><small>2 digits and 14 bars</small><span class="bars"
+              aria-hidden="true"><i class="g on"></i><i class="g on"></i><i class="g on"></i><i class="a on"></i><i
+                class="a on"></i><i class="r on"></i><i class="r on"></i><b></b><i class="r on"></i><i
+                class="r on"></i><i class="a on"></i><i class="a on"></i><i class="g on"></i><i class="g on"></i><i
+                class="g on"></i></span></div>
+        </div>
+        <p class="group-foot">Battery powered</p>
+      </div>
+    </div>
+
+    <h3 class="sub">What each command shows</h3>
+    <p>Every command shows two letters plus a different group of bars, so each one is recognizable at a glance.</p>
+    <div class="table-wrap">
+      <table class="cmd-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Digits</th>
+            <th>Bars</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Curl</strong></td>
+            <td><span class="seg">CU</span></td>
+            <td><span class="bars" aria-hidden="true"><i class="g on"></i><i class="g on"></i><i class="g on"></i><i
+                  class="a"></i><i class="a"></i><i class="r"></i><i class="r"></i><b></b><i class="r"></i><i
+                  class="r"></i><i class="a"></i><i class="a"></i><i class="g on"></i><i class="g on"></i><i
+                  class="g on"></i></span></td>
+            <td>Outer bars</td>
+          </tr>
+          <tr>
+            <td><strong>Line</strong></td>
+            <td><span class="seg">LI</span></td>
+            <td><span class="bars" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i
+                  class="a"></i><i class="a"></i><i class="r on"></i><i class="r on"></i><b></b><i class="r on"></i><i
+                  class="r on"></i><i class="a"></i><i class="a"></i><i class="g"></i><i class="g"></i><i
+                  class="g"></i></span></td>
+            <td>Inner bars</td>
+          </tr>
+          <tr>
+            <td><strong>Clean</strong></td>
+            <td><span class="seg">CL</span></td>
+            <td><span class="bars" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i
+                  class="a on"></i><i class="a on"></i><i class="r"></i><i class="r"></i><b></b><i class="r"></i><i
+                  class="r"></i><i class="a on"></i><i class="a on"></i><i class="g"></i><i class="g"></i><i
+                  class="g"></i></span></td>
+            <td>Middle bars</td>
+          </tr>
+          <tr>
+            <td><strong>Both</strong></td>
+            <td><span class="seg">bo</span></td>
+            <td><span class="bars" aria-hidden="true"><i class="g on"></i><i class="g on"></i><i class="g on"></i><i
+                  class="a on"></i><i class="a on"></i><i class="r on"></i><i class="r on"></i><b></b><i
+                  class="r on"></i><i class="r on"></i><i class="a on"></i><i class="a on"></i><i class="g on"></i><i
+                  class="g on"></i><i class="g on"></i></span></td>
+            <td>All bars</td>
+          </tr>
+          <tr>
+            <td><strong>Off</strong></td>
+            <td><span class="seg">OF</span></td>
+            <td><span class="bars" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i
+                  class="a"></i><i class="a"></i><i class="r"></i><i class="r"></i><b></b><i class="r"></i><i
+                  class="r"></i><i class="a"></i><i class="a"></i><i class="g"></i><i class="g"></i><i
+                  class="g"></i></span></td>
+            <td>None</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Power optimization</h3>
+    <p>Power optimization was a critical part of our design. Both devices run on batteries, and the receiver is worn on
+      a hat, so we needed them to last through a full game without adding bulk or weight. To reduce power consumption,
+      we
+      lowered the CPU frequency to 80 MHz, sent data only when a button is pressed, used Wi-Fi duty cycling, added light
+      sleep when idle, cut Serial output, and shortened the display refresh timing, all while keeping full
+      functionality.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Transmitter</span><span class="stat-big">48 mA → 5 mA</span><span
+          class="stat-note">about 90% less</span></div>
+      <div class="stat"><span class="stat-label">Receiver</span><span class="stat-big">128 mA → 109 mA</span><span
+          class="stat-note">about 15% less</span></div>
+    </div>
+
+    <h2>My contribution</h2>
+    <p>I was responsible for the hardware and firmware of the receiver.</p>
+    <ul>
+      <li>Wrote the C firmware that multiplexes the display, cycling through segments at 300 µs each so every command
+        appears solid.</li>
+      <li>Implemented the ESP-NOW receive callback that validates each message and updates the displayed command.</li>
+      <li>Reduced the receiver's power use by running it at 80 MHz and tuning the display refresh timing.</li>
+      <li>Contributed to hardware integration and electronics assembly for the receiver.
+    </ul>
+
+    <h2>Future improvements</h2>
+    <p>If we continued the project, we would:</p>
+    <ul>
+      <li>Add detachable mounting options, such as a broom mount or a forearm sleeve, so the receiver fits different
+        players and gear.</li>
+      <li>Move the wiring onto a custom PCB for a smaller, more reliable build.</li>
+      <li>Upgrade the batteries, especially in the receiver, for longer run time.</li>
+      <li>Test the system with deaf curling athletes and use their feedback to improve the commands and design.</li>
+    </ul>
+
+    <h2>Demo</h2>
+    <div class="media">
+      <figure style="max-width:340px"><video controls preload="metadata" playsinline src="../images/d1.mp4"></video>
+      </figure>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Giannis Georgiou</p>
+  </footer>
+</body>
+
+</html>
